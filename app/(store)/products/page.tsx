@@ -4,7 +4,11 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { getActiveProducts } from "@/lib/queries/products";
 import { FAMILIES, FAMILY_ORDER } from "@/lib/catalog";
 
-export const revalidate = 60;
+// A day, not a minute: every regeneration wakes the Neon compute, and the free
+// plan only allows ~400 awake hours a month. Admin edits call
+// revalidateCatalog() (lib/admin/revalidate.ts), so changes still show up
+// straight away.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "All products",

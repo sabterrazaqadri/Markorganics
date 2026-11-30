@@ -13,7 +13,11 @@ import { jsonLdString, organizationJsonLd } from "@/lib/jsonld";
 import { BRAND_NAME, FEATURED_PRODUCT_SLUG } from "@/config/commerce";
 import { getApprovedReviews, getRatingSummaries } from "@/lib/reviews";
 
-export const revalidate = 60;
+// A day, not a minute: every regeneration wakes the Neon compute, and the free
+// plan only allows ~400 awake hours a month. Admin edits call
+// revalidateCatalog() (lib/admin/revalidate.ts), so changes still show up
+// straight away.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   // absolute, or the layout template appends the brand a second time.

@@ -37,6 +37,9 @@ function refresh() {
   revalidateTag(INTEGRATIONS_TAG);
   revalidatePath("/admin/integrations");
   revalidatePath("/admin");
+  // The storefront layout bakes the pixel ids into pages that are now cached
+  // for a day, so a changed id has to clear them too.
+  revalidatePath("/", "layout");
 }
 
 function requireProvider(value: string): ProviderId {

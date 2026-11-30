@@ -21,7 +21,11 @@ import { getBundleComponents } from "@/lib/bundles";
 import { db } from "@/lib/db";
 import { getStoreSettings, paymentMethodsOf } from "@/lib/settings";
 
-export const revalidate = 60;
+// A day, not a minute: every regeneration wakes the Neon compute, and the free
+// plan only allows ~400 awake hours a month. Admin edits call
+// revalidateCatalog() (lib/admin/revalidate.ts), so changes still show up
+// straight away.
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 interface Props {
